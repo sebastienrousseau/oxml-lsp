@@ -58,6 +58,8 @@ step "Scorecard policy" python3 scripts/test-scorecard-policy.py
 # offender, or a baselined one that got worse, fails.
 step "complexity ratchet" python3 scripts/check-complexity.py
 step "README template" bash -c 'python3 scripts/test-check-readme.py && python3 scripts/check-readme.py'
+# The version the CI action bundles (see the `markdown` job in ci.yml).
+step "Markdown lint" npx --yes markdownlint-cli2@0.24.2
 step "no tracked build dir" bash -c '! git ls-files | grep -qx target'
 step "fmt"            cargo "+$TOOLCHAIN" fmt --all --check
 step "clippy"         cargo "+$TOOLCHAIN" clippy --all-targets --all-features -- -D warnings
