@@ -13,9 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   drifted between 0.0.13 and 0.0.16; every member now ships 0.0.17.
   oxml-lsp moves from 0.0.14 to 0.0.17, and 0.0.15 and 0.0.16 are not
   published, on the maintainer's authorization.
-- **Sibling pins unchanged on this branch.** `oxml = "=0.0.13"` and
-  `oxml-json = "=0.0.13"` stay until oxml 0.0.17 and oxml-json 0.0.17
-  are published, then move with the release.
+- **Sibling pins at 0.0.17.** `oxml = "=0.0.17"` and
+  `oxml-json = "=0.0.17"`, the published family release, with both
+  lockfiles regenerated from the registry.
 - **CI action updates.** `github/codeql-action` 4.39.1 to 4.39.3,
   `taiki-e/install-action` 2.88.0 to 2.90.10,
   `EmbarkStudios/cargo-deny-action` 2.1.1 to 2.1.4.
