@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The README links the family manual** at
   <https://oxmllib.com/lsp/>.
 
+- **Built on the family's 0.0.18.** The `oxml` and `oxml-json` pins move
+  from `=0.0.17` to `=0.0.18`, published on crates.io, so every
+  member of the suite ships the same version.
+
 ### Fixed
 
 - The README's Security section and badge described an unpublished
