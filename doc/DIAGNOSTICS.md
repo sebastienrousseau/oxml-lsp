@@ -2,10 +2,10 @@
 
 # Diagnostics
 
-## One per document
+## One per document for well-formedness
 
-A well-formedness error stops the analysis. There is at most one
-diagnostic, and that is deliberate.
+A well-formedness error stops the analysis. A document that is not
+well-formed gets exactly one diagnostic, and that is deliberate.
 
 The alternative is error recovery: guess what the malformed document
 meant, carry on, and report everything else found. In an editor that
@@ -23,9 +23,14 @@ correct. The rule is that well-formedness stops, validity accumulates.
 
 ## Codes
 
-| Code | Meaning |
-|---|---|
-| `not-well-formed` | The document violates a well-formedness rule |
+| Code | Severity | Meaning |
+|---|---|---|
+| `not-well-formed` | Error | The document violates a well-formedness rule. Analysis stops here |
+| `duplicate-id` | Warning | A second element reuses an `id` value; the message names the line of the first |
+| `empty-element` | Hint | An element other than the root has no children and no attributes |
+
+The last two run only on a well-formed document, and each can be
+reported more than once.
 
 The code is **stable**. Match on it, group by it, suppress by it. The
 `message` is human-facing and may be reworded in any release.
@@ -39,9 +44,9 @@ message string breaks the first time the wording improves.
 `Warning = 2`, `Information = 3`, `Hint = 4` — so the transport is a
 cast.
 
-Only `Error` is produced today. `Warning` is where a legal-but-suspect
-construct would go: a duplicated namespace declaration, an empty
-attribute where a schema expects content.
+`Error`, `Warning` and `Hint` are produced today, one code each.
+`Information` is not used. `Warning` is where a legal-but-suspect
+construct goes; `Hint` is for something that is probably a leftover.
 
 ## What is not diagnosed
 
