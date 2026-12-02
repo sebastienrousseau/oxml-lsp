@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 <!-- No logo: the oxml family has no logo asset yet, so the template's logo block is left out rather than pointed at an image that does not exist. -->
 
+<p align="center">
+  <img src="https://oxmllib.com/assets/logo.svg" alt="oxml-lsp logo" width="128" />
+</p>
+
 <h1 align="center">oxml-lsp</h1>
 
 <p align="center">
