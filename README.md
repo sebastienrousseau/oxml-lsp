@@ -1,4 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- No logo: the oxml family has no logo asset yet, so the template's logo block is left out rather than pointed at an image that does not exist. -->
 
 <h1 align="center">oxml-lsp</h1>
 
@@ -10,93 +11,79 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/oxml-lsp/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-lsp/ci.yml?style=for-the-badge&logo=github" alt="Build" /></a>
-  <a href="https://crates.io/crates/oxml-lsp"><img src="https://img.shields.io/crates/v/oxml-lsp.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Crates.io" /></a>
-  <a href="https://docs.rs/oxml-lsp"><img src="https://img.shields.io/badge/docs.rs-oxml--lsp-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs.rs" /></a>
-  <a href="https://github.com/sebastienrousseau/oxml-lsp/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-lsp/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" /></a>
-  <a href="https://www.bestpractices.dev/projects/14313"><img src="https://img.shields.io/cii/level/14313?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-lsp/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-lsp/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://crates.io/crates/oxml-lsp"><img src="https://img.shields.io/crates/v/oxml-lsp.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Registry" height="28" /></a>
+  <a href="https://docs.rs/oxml-lsp"><img src="https://img.shields.io/badge/docs.rs-oxml--lsp-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-lsp/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-lsp/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" height="28" /></a>
+  <a href="https://www.bestpractices.dev/projects/14313"><img src="https://img.shields.io/cii/level/14313?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/rust-1.89.0%2B-93450a.svg?style=for-the-badge&logo=rust" alt="Rust 1.89.0 or later" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src=".github/demo.gif" alt="oxml-lsp Demo" width="100%" />
+  <img src="https://raw.githubusercontent.com/sebastienrousseau/oxml-lsp/main/.github/demo.gif" alt="oxml-lsp printing its usage, reporting a mismatched closing tag in a file, then running the lint_a_document example" width="100%" />
 </p>
 
 ---
-
-> ### Status: a language server for diagnostics
->
-> **`oxml-lsp --stdio` speaks the Language Server Protocol**, for the
-> one thing this crate does well: diagnostics. An editor starts it,
-> opens a document, and gets positioned squiggles as it types.
->
-> What it does **not** advertise: completion, hover, formatting,
-> go-to-definition, schema validation. Announcing a capability and
-> returning nothing is worse than staying quiet — an editor that
-> believes the announcement stops offering its own fallback.
->
-> The command-line linter is unchanged and still the right tool for CI
-> or a `Makefile`.
 
 ## Contents
 
 **Getting started**
 
-- [What it does today](#what-it-does-today) — diagnostics over LSP, a linter, and a library
-- [Install](#install) — Cargo, from source
-- [Quick Start](#quick-start) — lint a file in one line
+- [Install](#install): Cargo, as a binary or a library
+- [Requirements](#requirements): toolchain floor, platforms
+- [Quick Start](#quick-start): lint a file in one line
 
-**The oxml ecosystem**
+**The oxml-lsp ecosystem**
 
-- [The oxml ecosystem](#the-oxml-ecosystem) — seven crates, one version
+- [The oxml-lsp ecosystem](#the-oxml-lsp-ecosystem): seven crates, one version
 
-**Reference**
+**Library reference**
 
-- [Library API](#library-api) — `analyse()` and `Diagnostic`
-- [Diagnostics](#diagnostics) — what is reported, and at what severity
-- [Exit status](#exit-status) — and why it matters in a pipeline
-- [Design](#design) — positions, severities, and what is deliberately absent
-- [Roadmap](#roadmap) — what comes after the transport
-- [Ecosystem comparison](#ecosystem-comparison) — and when to use `lemminx` instead
-- [Benchmarks](#benchmarks) — latency per document, which is what an editor feels
+- [Capabilities at a glance](#capabilities-at-a-glance): the current surface by theme
+- [Ecosystem comparison](#ecosystem-comparison): and when to use `lemminx` instead
+- [Benchmarks](#benchmarks): latency per document, which is what an editor feels
+- [Features](#features): the library API, diagnostics, exit status, design
+- [Configuration](#configuration): flags, and the limits that are not configurable
+- [Examples](#examples): runnable, and run in CI
 
-**Practical**
+**Operational**
 
-- [Examples](#examples) — the linter and the library
-- [When not to use oxml-lsp](#when-not-to-use-oxml-lsp)
-- [FAQ](#faq)
-- [Development](#development)
-- [Security](#security)
-- [Documentation](#documentation)
-- [Acknowledgements](#acknowledgements)
+- [When not to use oxml-lsp](#when-not-to-use-oxml-lsp): limitations
+- [Development](#development): the gate, fuzzing, CI
+- [Security](#security): guarantees and compliance
+- [Documentation](#documentation): all reference docs
+- [Stability guarantees](#stability-guarantees): SemVer axis, output stability, minimum toolchain discipline
 - [License](#license)
 
 ---
 
-## What it does today
-
-- **A library.** `analyse(&str) -> Vec<Diagnostic>`, each with a
-  severity, a line and column, a message and a stable code.
-- **A command-line linter.** Reads a file or standard input, prints
-  diagnostics, exits non-zero if any is an error.
-- **A language server.** `oxml-lsp --stdio` implements `initialize`,
-  the `textDocument` open/change/close lifecycle, and pushes
-  `publishDiagnostics` after every edit.
-
-What it does **not** do: completion, hover, formatting,
-go-to-definition, or schema validation.
-
 ## Install
 
-```bash
-cargo install oxml-lsp --version 0.0.14 --locked
-```
-
-As a library:
+### As a Rust library
 
 ```toml
 [dependencies]
 oxml-lsp = "0.0.14"
 ```
+
+### As a command-line tool and language server
+
+```bash
+cargo install oxml-lsp --version 0.0.14 --locked
+```
+
+---
+
+## Requirements
+
+- **Rust 1.89.0 or later** (`rust-version` in `Cargo.toml`). CI builds
+  that floor on every change.
+- **Platforms:** CI tests Linux, macOS and Windows.
+- **No network, no system libraries.** The only dependencies are
+  `oxml` and `oxml-json`.
+
+---
 
 ## Quick Start
 
@@ -117,118 +104,37 @@ curl -s https://example.com/feed.xml | oxml-lsp
 find . -name '*.xml' -print0 | xargs -0 -n1 oxml-lsp
 ```
 
-## The oxml ecosystem
+---
 
-| Crate | What it is |
-|---|---|
-| [`oxml`](https://github.com/sebastienrousseau/oxml) | The library: parser, tree, XPath 1.0 |
-| [`xmlschema`](https://github.com/sebastienrousseau/xmlschema) | XSD validation |
-| [`oxml-cli`](https://github.com/sebastienrousseau/oxml-cli) | The command line |
-| [`oxml-wasm`](https://github.com/sebastienrousseau/oxml-wasm) | WebAssembly bindings |
-| [`oxml-mcp`](https://github.com/sebastienrousseau/oxml-mcp) | Model Context Protocol server |
-| **`oxml-lsp`** | **This crate — diagnostics** |
-| [`oxml-json`](https://github.com/sebastienrousseau/oxml-json) | JSON support for the language server |
+## The oxml-lsp ecosystem
 
-All seven ship one version number, in steps of 0.0.1.
+`oxml-lsp` is one member of the oxml family. All seven ship one
+version number, in steps of 0.0.1.
 
-## Library API
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| [`oxml`](https://github.com/sebastienrousseau/oxml) | The library: parser, tree, XPath 1.0 | Parse and query XML in Rust |
+| [`xmlschema`](https://github.com/sebastienrousseau/xmlschema) | XSD validation | Check a document against a schema |
+| [`oxml-cli`](https://github.com/sebastienrousseau/oxml-cli) | The command line | Query, format and validate from a shell |
+| [`oxml-wasm`](https://github.com/sebastienrousseau/oxml-wasm) | WebAssembly bindings | Use oxml from JavaScript |
+| [`oxml-mcp`](https://github.com/sebastienrousseau/oxml-mcp) | Model Context Protocol server | Give an agent XML tools |
+| **`oxml-lsp`** | **This crate: diagnostics** | **Squiggles in an editor, a linter in CI** |
+| [`oxml-json`](https://github.com/sebastienrousseau/oxml-json) | JSON support for the language server | The transport's JSON-RPC messages |
 
-```rust
-use oxml_lsp::{Severity, analyse};
+---
 
-let diagnostics = analyse("<a><b></a>");
-assert_eq!(diagnostics.len(), 1);
+## Capabilities at a glance
 
-let d = &diagnostics[0];
-assert_eq!(d.severity, Severity::Error);
-assert_eq!(d.code, "not-well-formed");
-// Positions are zero-based, as LSP requires.
-assert_eq!(d.start.line, 0);
-```
+| Area | Capability | Status |
+| :--- | :--- | :--- |
+| Library | `analyse(&str) -> Vec<Diagnostic>`, zero-based positions, LSP severities | Available |
+| Command line | Lint a file or standard input; exit 0, 1 or 2 | Available |
+| Language server | `initialize`, `shutdown`, `exit`, `textDocument/didOpen`, `didChange`, `didClose`, `publishDiagnostics` over stdio | Available, full-document sync |
+| Diagnostics | `not-well-formed`, `duplicate-id`, `empty-element` | Available |
+| Completion, hover, formatting, go-to-definition | | Not implemented, and not advertised |
+| Schema validation | | Not implemented; see [ROADMAP.md](doc/ROADMAP.md) |
 
-| Item | |
-|---|---|
-| `analyse(source) -> Vec<Diagnostic>` | Every diagnostic for a document |
-| `Diagnostic` | `start`, `end`, `severity`, `message`, `code` |
-| `Position` | `line`, `character` — **zero-based**, as LSP requires |
-| `Severity` | `Error`, `Warning`, `Information`, `Hint` — numbered as LSP numbers them |
-
-Both are shaped for the transport: positions are zero-based and
-`Severity`'s discriminants are LSP's numbers, so the layer is a cast
-rather than a conversion.
-
-The command-line front end adds one to both before printing, because a
-person counting lines starts at one.
-
-## Diagnostics
-
-**One per document, at most, today.** A parse failure stops the parse,
-and continuing past one produces cascades of diagnostics that are all
-consequences of the first — an editor showing eleven squiggles for one
-missing `>` is worse than one.
-
-Positions in the **library** are zero-based, as LSP requires. The
-**command line** prints them one-based, because that is how a person
-counts.
-
-Either way the character offset is counted in characters, not bytes,
-so a multi-byte character earlier on the line does not shift it.
-
-| Code | Meaning |
-|---|---|
-| `not-well-formed` | The document violates a well-formedness rule |
-
-The code is stable and is what you match on. The message is
-human-facing and may be reworded.
-
-## Exit status
-
-| Code | Meaning |
-|---|---|
-| 0 | No errors |
-| 1 | At least one error |
-| 2 | Could not read the file or standard input |
-
-The distinction between 1 and 2 matters in a script: "this document has
-a problem" and "you gave me a path that does not exist" need different
-responses, and a tool that returns 1 for both makes `set -e` a
-liability.
-
-## Design
-
-**The analysis is a library, not a binary.** `analyse()` takes a `&str`
-and returns owned diagnostics. No I/O, no protocol, no global state —
-so it is testable without an editor, and the CLI and the LSP transport
-are both thin layers over the same function.
-
-**No error recovery.** The parser stops at the first well-formedness
-violation. Recovery means guessing what a malformed document meant, and
-two implementations guessing differently is how an editor and a build
-tool come to disagree about a file.
-
-**Positions come from the parser's byte offsets.** `oxml` returns an
-offset rather than a formatted message precisely so that a consumer can
-turn it into whatever it needs — a line and column here, a caret
-elsewhere, an LSP `Range` later.
-
-## Roadmap
-
-In the order it makes sense to build:
-
-Done in 0.0.8: the **LSP transport** — `initialize`, `shutdown`,
-`exit`, `textDocument/didOpen`, `didChange`, `didClose` and
-`publishDiagnostics`, framed with `Content-Length` over stdio.
-
-Next, in the order it makes sense to build:
-
-1. **Incremental sync**, so a large document is not reparsed on every
-   keystroke. Sync is currently full-document.
-2. **Schema-aware diagnostics** via `xmlschema`, which is where
-   validity errors rather than well-formedness errors come from.
-3. **Completion** from a schema.
-
-Steps 2 and 3 are why the analysis is a library: they add diagnostic
-sources, not a new front end.
+---
 
 ## Ecosystem comparison
 
@@ -246,6 +152,8 @@ and says so in its capabilities rather than advertising more.
 What it offers instead is a Rust dependency with no JVM, no `unsafe`,
 and a linting pass fast enough to run on every keystroke — see
 [Benchmarks](#benchmarks).
+
+---
 
 ## Benchmarks
 
@@ -275,6 +183,117 @@ The benchmark earned its place: it is what found `analyse()` being
 quadratic in the number of attributes, which cost 1,088 ms on a
 document that now takes 9.5.
 
+---
+
+## Features
+
+### Library API
+
+```rust
+use oxml_lsp::{Severity, analyse};
+
+let diagnostics = analyse("<a><b></a>");
+assert_eq!(diagnostics.len(), 1);
+
+let d = &diagnostics[0];
+assert_eq!(d.severity, Severity::Error);
+assert_eq!(d.code, "not-well-formed");
+// Positions are zero-based, as LSP requires.
+assert_eq!(d.start.line, 0);
+```
+
+| Item | |
+|---|---|
+| `analyse(source) -> Vec<Diagnostic>` | Every diagnostic for a document |
+| `Diagnostic` | `start`, `end`, `severity`, `message`, `code` |
+| `Position` | `line`, `character` — **zero-based**, as LSP requires |
+| `Severity` | `Error`, `Warning`, `Information`, `Hint` — numbered as LSP numbers them |
+
+Both are shaped for the transport: positions are zero-based and
+`Severity`'s discriminants are LSP's numbers, so the layer is a cast
+rather than a conversion.
+
+The command-line front end adds one to both before printing, because a
+person counting lines starts at one.
+
+### Diagnostics
+
+**One well-formedness error per document.** A parse failure stops the
+parse, and continuing past one produces cascades of diagnostics that
+are all consequences of the first — an editor showing eleven squiggles
+for one missing `>` is worse than one. A well-formed document is then
+linted for duplicate ids and empty elements, and each can be reported
+more than once.
+
+Positions in the **library** are zero-based, as LSP requires. The
+**command line** prints them one-based, because that is how a person
+counts.
+
+Either way the character offset is counted in characters, not bytes,
+so a multi-byte character earlier on the line does not shift it.
+
+| Code | Severity | Meaning |
+|---|---|---|
+| `not-well-formed` | Error | The document violates a well-formedness rule |
+| `duplicate-id` | Warning | A second element reuses an `id` value |
+| `empty-element` | Hint | A non-root element has no children and no attributes |
+
+The code is stable and is what you match on. The message is
+human-facing and may be reworded.
+
+See [DIAGNOSTICS.md](doc/DIAGNOSTICS.md) for the reasoning and the
+severities.
+
+### Exit status
+
+| Code | Meaning |
+|---|---|
+| 0 | No errors |
+| 1 | At least one error |
+| 2 | Could not read the file or standard input |
+
+The distinction between 1 and 2 matters in a script: "this document has
+a problem" and "you gave me a path that does not exist" need different
+responses, and a tool that returns 1 for both makes `set -e` a
+liability.
+
+### Design
+
+**The analysis is a library, not a binary.** `analyse()` takes a `&str`
+and returns owned diagnostics. No I/O, no protocol, no global state —
+so it is testable without an editor, and the CLI and the LSP transport
+are both thin layers over the same function.
+
+**No error recovery.** The parser stops at the first well-formedness
+violation. Recovery means guessing what a malformed document meant, and
+two implementations guessing differently is how an editor and a build
+tool come to disagree about a file.
+
+**Positions come from the parser's byte offsets.** `oxml` returns an
+offset rather than a formatted message precisely so that a consumer can
+turn it into whatever it needs — a line and column here, a caret
+elsewhere, an LSP `Range` later.
+
+---
+
+## Configuration
+
+There is no configuration file and no environment variable. The
+command line takes one of:
+
+| Invocation | Effect |
+|---|---|
+| `oxml-lsp FILE` | Lint `FILE` |
+| `oxml-lsp` | Lint standard input |
+| `oxml-lsp --stdio` | Run as a language server over stdio |
+| `oxml-lsp --help` | Print usage |
+
+The safety limits are fixed, not configurable: analysis uses oxml's
+strict profile (8 MiB documents), and the transport caps headers at
+8 KiB and message bodies at 16 MiB.
+
+---
+
 ## Examples
 
 [`examples/`](examples/) asserts its output, so the invocations in this
@@ -285,6 +304,9 @@ README fail CI when they stop being true.
 | [`lint.sh`](examples/lint.sh) | Files, standard input, exit codes |
 | [`library.rs`](examples/library.rs) | `analyse()` and every field of a `Diagnostic` |
 | [`lint_a_document.rs`](examples/lint_a_document.rs) | What an editor integration calls: lint, then read the diagnostics |
+| [`language_server.rs`](examples/language_server.rs) | Driving the language server over stdio without an editor |
+
+---
 
 ## When not to use oxml-lsp
 
@@ -296,56 +318,7 @@ README fail CI when they stop being true.
 - **You need formatting.** `xmllint --format`.
 - **You need every error, not the first.** There is no recovery.
 
-## FAQ
-
-### Is it a language server?
-
-Yes, since 0.0.8. It speaks LSP over stdio: `initialize`, `shutdown`,
-`exit`, `textDocument/didOpen`, `didChange`, `didClose` and
-`publishDiagnostics`, with `Content-Length` framing.
-
-Sync is full-document rather than incremental, which is correct but
-reparses on every keystroke; that is the next thing on the roadmap.
-The linter and the library remain, and all three are thin layers over
-the same `analyse()`.
-
-### Can I use it in CI now?
-
-Yes — that is the useful part today:
-
-```yaml
-- run: find . -name '*.xml' -print0 | xargs -0 -n1 oxml-lsp
-```
-
-Exits non-zero on the first malformed document.
-
-### Why only one diagnostic per document?
-
-Because the parser stops at the first violation, and a recovering
-parser produces cascades where every diagnostic after the first is a
-consequence of it. One accurate diagnostic beats eleven guesses.
-
-### How do I get diagnostics for schema violations?
-
-Not from here yet. Use `oxml-cli validate schema.xsd doc.xml`.
-
-### Are the positions LSP-compatible?
-
-The stdio transport sends zero-based UTF-16 ranges, LSP's mandatory
-default encoding, including for emoji and other non-BMP characters.
-The native `Position` API continues to count Unicode scalar values;
-the conversion is isolated at the transport boundary. `Severity` uses
-LSP's numeric values directly.
-
-### Does it fetch anything?
-
-No. No network code, and external entities are never dereferenced.
-
-### Which editors work with it?
-
-Editors that can launch a stdio language server can use
-`oxml-lsp --stdio` for diagnostics. Completion, hover and schema
-validation are not advertised.
+---
 
 ## Development
 
@@ -375,6 +348,8 @@ cargo run --example lint_a_document
 
 CI runs the same set on Linux, macOS and Windows.
 
+---
+
 ## Security
 
 Scorecard scans use a digest-pinned upstream image. Results are retained
@@ -391,17 +366,50 @@ at 16 MiB before body allocation. `#![forbid(unsafe_code)]`.
 See
 <https://github.com/sebastienrousseau/oxml/blob/main/doc/SECURITY-MODEL.md>.
 
+Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
+
+---
+
 ## Documentation
 
 - [API documentation](https://docs.rs/oxml-lsp)
 - [DIAGNOSTICS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/DIAGNOSTICS.md)
 - [POSITIONS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/POSITIONS.md)
+- [FAQ.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/FAQ.md)
+- [ARCHITECTURE.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/ARCHITECTURE.md)
 - [ROADMAP.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/ROADMAP.md)
 - [CHANGELOG.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/CHANGELOG.md)
 - [CONTRIBUTING.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/SECURITY.md)
 
-## Acknowledgements
+---
+
+## Stability guarantees
+
+- **Versioning.** Releases advance in `0.0.1` steps along `0.0.x`, in
+  lockstep with the rest of the oxml family. Under SemVer a `0.0.x`
+  release may change the public API; the [CHANGELOG](CHANGELOG.md)
+  records what each release changed.
+- **Diagnostic codes are stable; messages are not.** Match on `code`
+  (`not-well-formed`, `duplicate-id`, `empty-element`). The `message`
+  is for people and may be reworded in any release.
+- **Positions.** The library reports zero-based positions in Unicode
+  scalar values; the transport sends zero-based UTF-16 ranges. See
+  [POSITIONS.md](doc/POSITIONS.md).
+- **Exit status.** 0, 1 and 2 keep the meanings in
+  [Exit status](#exit-status).
+- **Minimum toolchain.** Rust 1.89.0, built by the MSRV job in CI.
+  Across the oxml family, raising it is a breaking change and appears
+  in the changelog.
+
+---
+
+## License
+
+Licensed under either of Apache-2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+or MIT ([LICENSE-MIT](LICENSE-MIT)), at your option.
+
+### Acknowledgements
 
 `oxml-lsp` exists because of work that came before it:
 
@@ -413,8 +421,3 @@ See
 - **[lxml](https://lxml.de/)** and
   **[libxml2](https://gitlab.gnome.org/GNOME/libxml2)** — decades of
   hard-won correctness, and the yardstick for behaviour.
-
-## License
-
-Licensed under either of Apache-2.0 ([LICENSE-APACHE](LICENSE-APACHE))
-or MIT ([LICENSE-MIT](LICENSE-MIT)), at your option.
