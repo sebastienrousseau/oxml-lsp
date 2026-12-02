@@ -5,6 +5,46 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.17] - 2026-12-02
+
+### Changed
+
+- **Family version re-synchronised at 0.0.17.** The oxml family had
+  drifted between 0.0.13 and 0.0.16; every member now ships 0.0.17.
+  oxml-lsp moves from 0.0.14 to 0.0.17, and 0.0.15 and 0.0.16 are not
+  published, on the maintainer's authorization.
+- **Sibling pins at 0.0.17.** `oxml = "=0.0.17"` and
+  `oxml-json = "=0.0.17"`, the published family release, with both
+  lockfiles regenerated from the registry.
+- **CI action updates.** `github/codeql-action` 4.39.1 to 4.39.3,
+  `taiki-e/install-action` 2.88.0 to 2.90.10,
+  `EmbarkStudios/cargo-deny-action` 2.1.1 to 2.1.4.
+- **README follows the repository template.** New Requirements,
+  Capabilities at a glance, Features, Configuration and Stability
+  guarantees sections; the FAQ moves to `doc/FAQ.md`; new
+  `doc/ARCHITECTURE.md`; issue and pull request templates.
+
+### Fixed
+
+- **Diagnostics documentation.** `doc/DIAGNOSTICS.md` and the README
+  said only `not-well-formed` exists and a document gets at most one
+  diagnostic. They now list `duplicate-id` (Warning) and
+  `empty-element` (Hint) as well.
+- **Action-pin policy tests.** `test-fuzz-license-policy.py` and
+  `test-scorecard-policy.py` check that an action is pinned to a full
+  commit SHA rather than to one revision, so a Dependabot bump no
+  longer fails them.
+
+### Added
+
+- **Complexity ceilings in CI.** `scripts/check-complexity.py` (oxml's
+  ratchet, measured with `rust-code-analysis-cli` 0.0.25) against
+  `complexity-baseline.tsv`, which records the one existing offender;
+  clippy also enforces cognitive complexity 15 and 60 lines.
+- **README template check.** `scripts/check-readme.py` fails CI on a
+  missing, extra or reordered level-2 heading or an unresolved
+  template variable.
+
 ## [0.0.14] - 2026-11-01
 
 ### Changed

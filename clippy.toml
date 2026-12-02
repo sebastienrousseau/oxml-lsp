@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+# The per-function ceilings of the repository standard (AGENTS.md §0.4),
+# enforced by the clippy step CI already runs with -D warnings.
+# Cyclomatic complexity and Halstead difficulty have no clippy lint.
+cognitive-complexity-threshold = 15
+too-many-lines-threshold = 60
