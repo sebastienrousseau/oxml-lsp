@@ -18,7 +18,7 @@
   <a href="https://github.com/sebastienrousseau/oxml-lsp/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-lsp/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://crates.io/crates/oxml-lsp"><img src="https://img.shields.io/crates/v/oxml-lsp.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Registry" height="28" /></a>
   <a href="https://docs.rs/oxml-lsp"><img src="https://img.shields.io/badge/docs.rs-oxml--lsp-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/oxml-lsp/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-lsp/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/oxml-lsp"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/oxml-lsp?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/14313"><img src="https://img.shields.io/cii/level/14313?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/rust-1.89.0%2B-93450a.svg?style=for-the-badge&logo=rust" alt="Rust 1.89.0 or later" height="28" /></a>
@@ -68,13 +68,13 @@
 
 ```toml
 [dependencies]
-oxml-lsp = "0.0.17"
+oxml-lsp = "0.0.18"
 ```
 
 ### As a command-line tool and language server
 
 ```bash
-cargo install oxml-lsp --version 0.0.17 --locked
+cargo install oxml-lsp --version 0.0.18 --locked
 ```
 
 ---
@@ -356,10 +356,10 @@ CI runs the same set on Linux, macOS and Windows.
 
 ## Security
 
-Scorecard scans use a digest-pinned upstream image. Results are retained
-as CI artifacts and repository posture findings in GitHub code scanning,
-not published to Scorecard's public service. The badge shows workflow
-status, not a security score; a successful scan can still report findings.
+OpenSSF Scorecard runs on every push to `main` and weekly, and publishes
+its score to the public service: the badge links to the full report.
+The same results are kept as CI artifacts and as repository posture
+findings in GitHub code scanning.
 
 No network access. External entities never dereferenced, so a document
 cannot make the linter read `/etc/passwd`. Entity expansion and
@@ -377,6 +377,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - [API documentation](https://docs.rs/oxml-lsp)
+- [User guide](https://oxmllib.com/lsp/): the language server chapter
+  of the oxml family manual at oxmllib.com
 - [DIAGNOSTICS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/DIAGNOSTICS.md)
 - [POSITIONS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/POSITIONS.md)
 - [FAQ.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/FAQ.md)

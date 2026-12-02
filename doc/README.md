@@ -10,6 +10,7 @@
 | [ARCHITECTURE.md](ARCHITECTURE.md) | `analyse()`, the two front ends, and the data they share |
 | [FAQ.md](FAQ.md) | Short answers to common questions |
 | [ROADMAP.md](ROADMAP.md) | What is implemented, what is not, and the order |
+| [adr/](adr/index.md) | Decision records: Markdown linting, Scorecard publication |
 
 The library's own documentation covers the parser and the threat model:
 <https://github.com/sebastienrousseau/oxml/tree/main/doc>.
