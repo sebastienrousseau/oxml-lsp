@@ -377,6 +377,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - [API documentation](https://docs.rs/oxml-lsp)
+- [User guide](https://oxmllib.com/lsp/): the language server chapter
+  of the oxml family manual at oxmllib.com
 - [DIAGNOSTICS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/DIAGNOSTICS.md)
 - [POSITIONS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/POSITIONS.md)
 - [FAQ.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/FAQ.md)
