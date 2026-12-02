@@ -83,7 +83,7 @@ checksum = "02e56179f30f91ffcbb48855aaae6f82fb6c55b4b01c6ace9d8f42294c7d0ec3"
 
 [[package]]
 name = "oxml-lsp"
-version = "0.0.14"
+version = "0.0.17"
 dependencies = [
  "oxml",
  "oxml-json",
@@ -91,7 +91,7 @@ dependencies = [
 
 [[package]]
 name = "oxml-lsp-fuzz"
-version = "0.0.14"
+version = "0.0.17"
 dependencies = [
  "libfuzzer-sys",
  "oxml-lsp",
