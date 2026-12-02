@@ -54,6 +54,9 @@ step "fuzz license policy" python3 scripts/test-fuzz-license-policy.py
 step "release trust contract" python3 scripts/test-release-trust.py
 step "example coverage contract" python3 scripts/test-example-coverage.py
 step "Scorecard policy" python3 scripts/test-scorecard-policy.py
+# Per-function complexity against the committed baseline: a new
+# offender, or a baselined one that got worse, fails.
+step "complexity ratchet" python3 scripts/check-complexity.py
 step "README template" bash -c 'python3 scripts/test-check-readme.py && python3 scripts/check-readme.py'
 step "no tracked build dir" bash -c '! git ls-files | grep -qx target'
 step "fmt"            cargo "+$TOOLCHAIN" fmt --all --check

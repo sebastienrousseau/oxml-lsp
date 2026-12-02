@@ -1,0 +1,2 @@
+file	function	cyclomatic	cognitive	halstead	sloc
+src/lib.rs	lint_document	9	14	26	79
