@@ -5,6 +5,35 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.18] - Unreleased
+
+### Added
+
+- **Markdown lint.** markdownlint-cli2 runs in CI (`markdown` job), in
+  `scripts/gate.sh` and as `make markdown`, with the rule exceptions
+  and their reasons in `.markdownlint-cli2.jsonc` (ADR 0001). The first
+  run found no issue.
+- **Decision records** in `doc/adr/`, starting with the Markdown lint
+  dependency and Scorecard publication. `CONTRIBUTING.md` states that a
+  new dependency needs the maintainer's approval, recorded there.
+
+### Changed
+
+- **Release tags may be signed with the maintainer's Secretive key.**
+  `.github/allowed_signers` lists it beside the original ED25519 key,
+  and the trust test proves an ECDSA signer verifies.
+- **The OpenSSF Scorecard score is published again.** The workflow uses
+  `ossf/scorecard-action` pinned by commit SHA in a job that passes the
+  publishing service's checks; the README shows the template's score
+  badge (ADR 0002).
+- **The README links the family manual** at
+  <https://oxmllib.com/lsp/>.
+
+### Fixed
+
+- The README's Security section and badge described an unpublished
+  Scorecard scan; they now match the publishing workflow.
+
 ## [0.0.17] - 2026-12-02
 
 ### Changed
