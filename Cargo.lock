@@ -4,15 +4,15 @@ version = 4
 
 [[package]]
 name = "oxml"
-version = "0.0.18"
+version = "0.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6202426e657b6a2d555e58dedcf0d0f116edd6c8046fafaa168ffc1cffb8288"
+checksum = "07dd9ae71b5a23bee7005a3dbf5554e092bb5ac5d638678fa87d04ce6b3d903d"
 
 [[package]]
 name = "oxml-json"
-version = "0.0.18"
+version = "0.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "987ecd96af67db98207c8cc89235b943b3f92984093422ce34924513d585f71c"
+checksum = "e1962322b2d5fb4160490355b3ed10e691ffa0bc946cc4d261726d3f714838e1"
 
 [[package]]
 name = "oxml-lsp"
