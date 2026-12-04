@@ -57,6 +57,19 @@ assertion was counting wrong. That input is kept as a seed.
 4,381,086 executions since the correction, no crashes. CI runs the
 target for 300 seconds on every pull request.
 
+ClusterFuzzLite fuzzes the code each pull request changes for five
+minutes (`.github/workflows/fuzz.yml`). It builds the same targets from
+`.clusterfuzzlite/`, starting from the tracked seeds. The gate replays
+every tracked seed without the fuzzer or a nightly compiler, so a
+regression fails locally too:
+
+```bash
+make fuzz-replay
+```
+
+A crash input goes into `fuzz/seeds/<target>/` with its fix, and the
+replay keeps checking it from then on.
+
 ## Coverage
 
 Line coverage is gated in CI at a 95% floor; branch coverage is gated
