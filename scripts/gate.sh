@@ -29,7 +29,7 @@ MSRV="${OXML_LSP_MSRV:-1.89.0}"
 # it.
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 FAILED=()
-LOG="$(mktemp -t oxml-lsp-gate)"
+LOG="$(mktemp "${TMPDIR:-/tmp}/oxml-lsp-gate.XXXXXX")"
 trap 'rm -f "$LOG"' EXIT
 
 step() {
