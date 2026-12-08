@@ -68,13 +68,13 @@
 
 ```toml
 [dependencies]
-oxml-lsp = "0.0.20"
+oxml-lsp = "0.0.21"
 ```
 
 ### As a command-line tool and language server
 
 ```bash
-cargo install oxml-lsp --version 0.0.20 --locked
+cargo install oxml-lsp --version 0.0.21 --locked
 ```
 
 ---
