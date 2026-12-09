@@ -1,6 +1,6 @@
 [package]
 name = "oxml-lsp"
-version = "0.0.21"
+version = "0.0.22"
 edition = "2024"
 rust-version = "1.89.0"
 license = "MIT OR Apache-2.0"
@@ -44,8 +44,8 @@ name = "oxml-lsp"
 path = "src/main.rs"
 
 [dependencies]
-oxml = "=0.0.21"
-oxml-json = "=0.0.21"
+oxml = "=0.0.22"
+oxml-json = "=0.0.22"
 
 [lints.rust]
 missing_docs = "warn"
