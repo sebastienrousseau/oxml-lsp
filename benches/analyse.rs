@@ -14,7 +14,7 @@
 //! one large enough to be uncomfortable.
 //!
 //! Absolute figures here describe the machine as much as the code —
-//! see `oxml`'s `doc/BENCHMARKS.md`. Compare runs, not numbers.
+//! see `oxml`'s `docs/BENCHMARKS.md`. Compare runs, not numbers.
 
 use std::fmt::Write as _;
 use std::hint::black_box;

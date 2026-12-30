@@ -1,8 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
-<!-- No logo: the oxml family has no logo asset yet, so the template's logo block is left out rather than pointed at an image that does not exist. -->
 
 <p align="center">
-  <img src="https://oxmllib.com/assets/logo.svg" alt="oxml-lsp logo" width="128" />
+  <img src="https://cloudcdn.pro/oxml/v1/logos/oxml.svg" alt="oxml-lsp logo" width="128" />
 </p>
 
 <h1 align="center">oxml-lsp</h1>
@@ -25,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/oxml-lsp/main/.github/demo.gif" alt="oxml-lsp printing its usage, reporting a mismatched closing tag in a file, then running the lint_a_document example" width="100%" />
+  <img src="https://cloudcdn.pro/oxml-lsp/v1/images/demo-0.0.22.gif" alt="oxml-lsp printing its usage, reporting a mismatched closing tag in a file, then running the lint_a_document example" width="100%" />
 </p>
 
 ---
@@ -77,6 +76,15 @@ oxml-lsp = "0.0.22"
 cargo install oxml-lsp --version 0.0.22 --locked
 ```
 
+Each release also carries static Linux binaries, macOS and Windows
+binaries and Debian packages, from 0.0.23 on; see
+[`pkg/`](https://github.com/sebastienrousseau/oxml-lsp/tree/main/pkg). From a checkout,
+`make install PREFIX=/usr/local` installs the program with its manual
+page and shell completions.
+
+[Repology](https://repology.org/project/rust:oxml-lsp/versions) tracks which
+distributions ship oxml-lsp.
+
 ---
 
 ## Requirements
@@ -87,12 +95,22 @@ cargo install oxml-lsp --version 0.0.22 --locked
 - **No network, no system libraries.** The only dependencies are
   `oxml` and `oxml-json`.
 
+Which Rust version does what:
+
+| Toolchain | Version | Used for |
+| :--- | :--- | :--- |
+| Minimum | 1.89.0 (`rust-version` in `Cargo.toml`) | The oldest that builds this crate; the MSRV job in CI builds on exactly it |
+| Development | 1.98.0 (`rust-toolchain.toml`) | Every other check, in CI and in `scripts/gate.sh` |
+| Nightly | 2026-10-13 | Fuzzing and branch coverage only; never needed to build |
+
+Raising the minimum is a breaking change and is listed in the CHANGELOG.
+
 ---
 
 ## Quick Start
 
 ```bash
-$ oxml-lsp config.xml
+$ oxml-lsp mismatched.xml
 3:13: error: at byte 39: </hostname> closes <port> [not-well-formed]
 ```
 
@@ -136,7 +154,7 @@ version number, in steps of 0.0.1.
 | Language server | `initialize`, `shutdown`, `exit`, `textDocument/didOpen`, `didChange`, `didClose`, `publishDiagnostics` over stdio | Available, full-document sync |
 | Diagnostics | `not-well-formed`, `duplicate-id`, `empty-element` | Available |
 | Completion, hover, formatting, go-to-definition | | Not implemented, and not advertised |
-| Schema validation | | Not implemented; see [ROADMAP.md](doc/ROADMAP.md) |
+| Schema validation | | Not implemented; see [ROADMAP.md](docs/ROADMAP.md) |
 
 ---
 
@@ -180,7 +198,7 @@ slow in a way that a batch parser doing the same work does not.
 
 From one run on an Apple Silicon laptop that was **not** idle. These
 describe the machine as much as the code; compare runs, not numbers.
-See [oxml's BENCHMARKS.md](https://github.com/sebastienrousseau/oxml/blob/main/doc/BENCHMARKS.md)
+See [oxml's BENCHMARKS.md](https://github.com/sebastienrousseau/oxml/blob/main/docs/BENCHMARKS.md)
 for the method and the conditions a figure has to carry.
 
 The benchmark earned its place: it is what found `analyse()` being
@@ -245,7 +263,7 @@ so a multi-byte character earlier on the line does not shift it.
 The code is stable and is what you match on. The message is
 human-facing and may be reworded.
 
-See [DIAGNOSTICS.md](doc/DIAGNOSTICS.md) for the reasoning and the
+See [DIAGNOSTICS.md](docs/DIAGNOSTICS.md) for the reasoning and the
 severities.
 
 ### Exit status
@@ -291,6 +309,9 @@ command line takes one of:
 | `oxml-lsp` | Lint standard input |
 | `oxml-lsp --stdio` | Run as a language server over stdio |
 | `oxml-lsp --help` | Print usage |
+| `oxml-lsp --version` | Print the version |
+| `oxml-lsp --completions SHELL` | Print a completion script for `bash`, `zsh` or `fish` |
+| `oxml-lsp --manpage` | Print the manual page |
 
 The safety limits are fixed, not configurable: analysis uses oxml's
 strict profile (8 MiB documents), and the transport caps headers at
@@ -368,7 +389,7 @@ recursion bounded. Analysis uses the strict core profile, including an
 at 16 MiB before body allocation. `#![forbid(unsafe_code)]`.
 
 See
-<https://github.com/sebastienrousseau/oxml/blob/main/doc/SECURITY-MODEL.md>.
+<https://github.com/sebastienrousseau/oxml/blob/main/docs/SECURITY-MODEL.md>.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -379,14 +400,17 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [API documentation](https://docs.rs/oxml-lsp)
 - [User guide](https://oxmllib.com/lsp/): the language server chapter
   of the oxml family manual at oxmllib.com
-- [DIAGNOSTICS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/DIAGNOSTICS.md)
-- [POSITIONS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/POSITIONS.md)
-- [FAQ.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/FAQ.md)
-- [ARCHITECTURE.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/ARCHITECTURE.md)
-- [ROADMAP.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/doc/ROADMAP.md)
+- [DIAGNOSTICS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/docs/DIAGNOSTICS.md)
+- [POSITIONS.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/docs/POSITIONS.md)
+- [FAQ.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/docs/FAQ.md)
+- [ARCHITECTURE.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/docs/ARCHITECTURE.md)
+- [ROADMAP.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/docs/ROADMAP.md)
 - [CHANGELOG.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/CHANGELOG.md)
 - [CONTRIBUTING.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/sebastienrousseau/oxml-lsp/blob/main/SECURITY.md)
+- [Dependencies](https://github.com/sebastienrousseau/oxml-lsp/blob/main/docs/DEPENDENCIES.md): what each one is for
+- [Migration](https://github.com/sebastienrousseau/oxml-lsp/blob/main/docs/MIGRATION.md)
+- [Implementation plan](https://github.com/sebastienrousseau/oxml/blob/main/docs/IMPLEMENTATION-PLAN.md): one plan for the oxml family
 
 ---
 
@@ -401,7 +425,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
   is for people and may be reworded in any release.
 - **Positions.** The library reports zero-based positions in Unicode
   scalar values; the transport sends zero-based UTF-16 ranges. See
-  [POSITIONS.md](doc/POSITIONS.md).
+  [POSITIONS.md](docs/POSITIONS.md).
 - **Exit status.** 0, 1 and 2 keep the meanings in
   [Exit status](#exit-status).
 - **Minimum toolchain.** Rust 1.89.0, built by the MSRV job in CI.
