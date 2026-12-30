@@ -10,7 +10,7 @@ That runs everything CI runs. The individual pieces are below.
 
 ## Unit and integration tests
 
-42 tests over `analyse()`, every `Diagnostic` field, positions and
+51 tests over `analyse()`, every `Diagnostic` field, positions and
 exit codes, and the LSP transport added at 0.0.8 -- including that
 `Content-Length` counts bytes rather than characters, which a client
 counting characters gets wrong on its first message containing one.
@@ -95,4 +95,4 @@ cargo bench --bench analyse
 The parser and its conformance suite belong to `oxml` and are tested
 there — 2,557 of 2,557 decided W3C tests, zero panics, six fuzz
 targets, Miri and property tests. See
-<https://github.com/sebastienrousseau/oxml/blob/main/doc/TESTING.md>.
+<https://github.com/sebastienrousseau/oxml/blob/main/docs/TESTING.md>.

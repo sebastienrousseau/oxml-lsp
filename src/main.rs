@@ -10,28 +10,33 @@
 
 #![forbid(unsafe_code)]
 
+mod command_line;
+mod spec;
+
 use std::io::Read as _;
 use std::process::ExitCode;
+
+use command_line::{HELP, VERSION};
+use spec::{SPEC, STDIO};
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
 
-    if args.iter().any(|a| a == "-h" || a == "--help") {
-        println!(
-            "oxml-lsp — XML diagnostics\n\n\
-             USAGE:\n    oxml-lsp [FILE]\n    oxml-lsp --stdio\n\n\
-             Reads standard input when no file is given.\n\n\
-             --stdio runs as a language server, speaking LSP over\n\
-             standard input and output. This is the mode an editor\n\
-             starts; it is not useful from a terminal.\n\n\
-             EXIT STATUS:\n    0  no errors\n    1  at least one error\n"
-        );
+    if args.iter().any(|a| HELP.is(a)) {
+        print!("{}", SPEC.help());
         return ExitCode::SUCCESS;
+    }
+    if args.iter().any(|a| VERSION.is(a)) {
+        println!("oxml-lsp {}", SPEC.version);
+        return ExitCode::SUCCESS;
+    }
+    if let Some(document) = SPEC.document(&args) {
+        return print_document(document);
     }
 
     // `--stdio` is the conventional flag an editor passes to start a
     // language server. The protocol owns the streams from here.
-    if args.iter().any(|a| a == "--stdio") {
+    if args.iter().any(|a| STDIO.is(a)) {
         let stdin = std::io::stdin();
         let stdout = std::io::stdout();
         oxml_lsp::lsp::serve(stdin.lock(), stdout.lock());
@@ -48,6 +53,20 @@ fn main() -> ExitCode {
 
     let diagnostics = oxml_lsp::analyse(&source);
     display_diagnostics(&diagnostics)
+}
+
+/// Print a completion script or the manpage, or why there is none.
+fn print_document(document: Result<String, String>) -> ExitCode {
+    match document {
+        Ok(text) => {
+            print!("{text}");
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            eprintln!("oxml-lsp: {error}");
+            ExitCode::from(2)
+        }
+    }
 }
 
 fn display_diagnostics(diagnostics: &[oxml_lsp::Diagnostic]) -> ExitCode {
